@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Josh Konecki — Forty Eighty Films</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;1,300;1,400&family=Söhne:wght@300;400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;1,300;1,400&family=DM+Mono:ital,wght@0,300;0,400&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --bg2: #111111;
+    --bg3: #161616;
+    --border: rgba(255,255,255,0.07);
+    --border-hover: rgba(255,255,255,0.15);
+    --text-primary: #e8e4dc;
+    --text-secondary: #7a7670;
+    --text-muted: #3d3d3a;
+    --accent: #c8a96e;
+    --accent-dim: rgba(200,169,110,0.12);
+    --red: #8b1a1a;
+    --red-glow: rgba(139,26,26,0.3);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text-primary);
+    font-family: 'Cormorant', Georgia, serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* grain overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  /* nav */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: 1.5rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s, background 0.3s;
+  }
+  nav.scrolled {
+    background: rgba(10,10,10,0.92);
+    border-color: var(--border);
+    backdrop-filter: blur(12px);
+  }
+  .nav-logo {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text-primary); }
+
+  /* hero */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 3rem 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 70% 40%, rgba(139,26,26,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 20% 80%, rgba(200,169,110,0.04) 0%, transparent 60%);
+  }
+
+  .hero-line {
+    position: absolute;
+    top: 0;
+    left: 3rem;
+    width: 1px;
+    height: 100%;
+    background: linear-gradient(to bottom, transparent, var(--border) 30%, var(--border) 70%, transparent);
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  h1 {
+    font-size: clamp(4rem, 9vw, 8rem);
+    font-weight: 300;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+  }
+  h1 em {
+    font-style: italic;
+    color: var(--text-secondary);
+  }
+
+  .hero-sub {
+    margin-top: 2rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s forwards;
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 2.5rem;
+    right: 3rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    writing-mode: vertical-rl;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .hero-scroll::before {
+    content: '';
+    display: block;
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(to bottom, var(--text-muted), transparent);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* sections */
+  section {
+    padding: 7rem 3rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 3rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+    max-width: 80px;
+  }
+
+  /* bio */
+  .bio-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .bio-name {
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+  }
+  .bio-roles {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    line-height: 2;
+  }
+  .bio-text {
+    font-size: 1.25rem;
+    line-height: 1.8;
+    color: var(--text-secondary);
+    font-weight: 300;
+  }
+  .bio-text strong {
+    color: var(--text-primary);
+    font-weight: 400;
+  }
+
+  /* video */
+  .video-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+  .embed-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+  .embed-card:hover { border-color: var(--border-hover); }
+  .embed-card iframe {
+    width: 100%;
+    display: block;
+    aspect-ratio: 16/9;
+    border: none;
+  }
+  .embed-label {
+    padding: 1rem 1.25rem;
+    border-top: 1px solid var(--border);
+  }
+  .embed-title {
+    font-size: 0.95rem;
+    font-weight: 400;
+    color: var(--text-primary);
+    margin-bottom: 2px;
+  }
+  .embed-meta {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+
+  /* audio */
+  .audio-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+  .audio-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+  .audio-card:hover { border-color: var(--border-hover); }
+  .audio-card iframe {
+    width: 100%;
+    display: block;
+    border: none;
+  }
+  .audio-label {
+    padding: 1rem 1.25rem 1.25rem;
+    border-top: 1px solid var(--border);
+  }
+
+  /* project pitch */
+  .pitch-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .pitch-genre {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .pitch-genre::before {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background: var(--red);
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--red-glow);
+  }
+  .pitch-title {
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 300;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    margin-bottom: 1.5rem;
+    color: var(--text-primary);
+  }
+  .pitch-title em { font-style: italic; color: var(--text-secondary); }
+  .pitch-logline {
+    font-size: 1.15rem;
+    color: var(--text-secondary);
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+  }
+  .pitch-details {
+    border-top: 1px solid var(--border);
+    padding-top: 2rem;
+  }
+  .pitch-detail-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.9rem;
+  }
+  .pitch-detail-row span:first-child {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    padding-top: 2px;
+  }
+  .pitch-detail-row span:last-child { color: var(--text-secondary); }
+
+  .pitch-casting {
+    background: var(--accent-dim);
+    border: 1px solid rgba(200,169,110,0.15);
+    border-radius: 2px;
+    padding: 2rem;
+  }
+  .pitch-casting-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.25rem;
+  }
+  .role-item {
+    padding: 1rem 0;
+    border-bottom: 1px solid rgba(200,169,110,0.1);
+  }
+  .role-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .role-name {
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--text-primary);
+    margin-bottom: 0.25rem;
+  }
+  .role-desc {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  /* contact */
+  .contact-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+  .contact-heading {
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 300;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .contact-heading em { font-style: italic; color: var(--text-secondary); }
+  .contact-details { display: flex; flex-direction: column; gap: 1.5rem; }
+  .contact-item {}
+  .contact-item-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.4rem;
+  }
+  .contact-item-value {
+    font-size: 1.1rem;
+    color: var(--text-primary);
+  }
+  .contact-item-value a {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px solid var(--border);
+    transition: border-color 0.2s, color 0.2s;
+    padding-bottom: 1px;
+  }
+  .contact-item-value a:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  /* footer */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  footer p {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  /* divider */
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: var(--border);
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  /* responsive */
+  @media (max-width: 768px) {
+    nav { padding: 1.25rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { padding: 0 1.5rem 4rem; }
+    section { padding: 5rem 1.5rem; }
+    .bio-grid,
+    .video-grid,
+    .audio-grid,
+    .pitch-wrap,
+    .contact-wrap { grid-template-columns: 1fr; gap: 2rem; }
+    footer { padding: 1.5rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <span class="nav-logo">Forty Eighty Films</span>
+  <ul class="nav-links">
+    <li><a href="#work">Work</a></li>
+    <li><a href="#project">Project</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero" style="max-width:none; padding-left:3rem; padding-right:3rem;">
+  <div class="hero-bg"></div>
+  <div class="hero-line"></div>
+  <p class="hero-eyebrow">Director · Sound Designer · Colorado Springs</p>
+  <h1>Josh<br><em>Konecki</em></h1>
+  <p class="hero-sub">fortyeightyfilms.com &nbsp;·&nbsp; josh@fortyeightyfilms.com</p>
+  <div class="hero-scroll">Scroll</div>
+</section>
+
+<div class="divider"></div>
+
+<!-- Bio -->
+<section id="about">
+  <p class="section-label">About</p>
+  <div class="bio-grid">
+    <div>
+      <p class="bio-name">Josh Konecki</p>
+      <p class="bio-roles">
+        Director<br>
+        Cinematographer<br>
+        Sound Designer<br>
+        Editor<br>
+        Screenwriter
+      </p>
+    </div>
+    <div>
+      <p class="bio-text">
+        Filmmaker based in Colorado Springs with a background in <strong>professional audio production</strong>. I write, shoot, and cut my own work — with particular attention to sound as a storytelling tool.
+        <br><br>
+        Currently in pre-production on my debut short film. Looking to collaborate with actors who are serious about the craft.
+      </p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- Video Work -->
+<section id="work">
+  <p class="section-label">Video work</p>
+  <div class="video-grid">
+
+    <div class="embed-card">
+      <!-- Replace VIDEO_ID_1 with your Vimeo video ID -->
+      <iframe src="https://player.vimeo.com/video/VIDEO_ID_1?color=c8a96e&title=0&byline=0&portrait=0" allowfullscreen allow="autoplay; fullscreen"></iframe>
+      <div class="embed-label">
+        <p class="embed-title">Project Title One</p>
+        <p class="embed-meta">Test footage · 2024</p>
+      </div>
+    </div>
+
+    <div class="embed-card">
+      <!-- Replace VIDEO_ID_2 with your Vimeo video ID -->
+      <iframe src="https://player.vimeo.com/video/VIDEO_ID_2?color=c8a96e&title=0&byline=0&portrait=0" allowfullscreen allow="autoplay; fullscreen"></iframe>
+      <div class="embed-label">
+        <p class="embed-title">Project Title Two</p>
+        <p class="embed-meta">Test footage · 2024</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- Audio Work -->
+<section id="audio">
+  <p class="section-label">Audio work</p>
+  <div class="audio-grid">
+
+    <div class="audio-card">
+      <!-- Replace SOUNDCLOUD_TRACK_ID_1 with your SoundCloud track ID -->
+      <iframe height="166" scrolling="no" allow="autoplay"
+        src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/SOUNDCLOUD_TRACK_ID_1&color=%23c8a96e&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false">
+      </iframe>
+      <div class="audio-label">
+        <p class="embed-title">Audio Example One</p>
+        <p class="embed-meta">Sound design · 2024</p>
+      </div>
+    </div>
+
+    <div class="audio-card">
+      <!-- Replace SOUNDCLOUD_TRACK_ID_2 with your SoundCloud track ID -->
+      <iframe height="166" scrolling="no" allow="autoplay"
+        src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/SOUNDCLOUD_TRACK_ID_2&color=%23c8a96e&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false">
+      </iframe>
+      <div class="audio-label">
+        <p class="embed-title">Audio Example Two</p>
+        <p class="embed-meta">Sound design · 2024</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- Project Pitch -->
+<section id="project">
+  <p class="section-label">Current project</p>
+  <div class="pitch-wrap">
+    <div>
+      <p class="pitch-genre">Horror · Short Film</p>
+      <h2 class="pitch-title">Working<br><em>Title</em></h2>
+      <p class="pitch-logline">
+        Replace this with your logline — one or two sentences that capture the premise and tone. Make it specific. Something happens to someone, and it costs them something.
+      </p>
+      <div class="pitch-details">
+        <div class="pitch-detail-row">
+          <span>Format</span>
+          <span>Short film, ~XX min</span>
+        </div>
+        <div class="pitch-detail-row">
+          <span>Production</span>
+          <span>2025</span>
+        </div>
+        <div class="pitch-detail-row">
+          <span>Location</span>
+          <span>Colorado Springs, CO</span>
+        </div>
+        <div class="pitch-detail-row">
+          <span>Compensation</span>
+          <span>Deferred / copy + credit</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="pitch-casting">
+      <p class="pitch-casting-label">Casting — open roles</p>
+
+      <div class="role-item">
+        <p class="role-name">Role Name / Character One</p>
+        <p class="role-desc">Age range, gender, brief description of the character and what the role demands dramatically.</p>
+      </div>
+
+      <div class="role-item">
+        <p class="role-name">Role Name / Character Two</p>
+        <p class="role-desc">Age range, gender, brief description of the character and what the role demands dramatically.</p>
+      </div>
+
+      <div class="role-item">
+        <p class="role-name">Role Name / Character Three</p>
+        <p class="role-desc">Age range, gender, brief description of the character and what the role demands dramatically.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- Contact -->
+<section id="contact">
+  <p class="section-label">Contact</p>
+  <div class="contact-wrap">
+    <div>
+      <h2 class="contact-heading">Let's make<br><em>something.</em></h2>
+    </div>
+    <div class="contact-details">
+      <div class="contact-item">
+        <p class="contact-item-label">Email</p>
+        <p class="contact-item-value"><a href="mailto:josh@fortyeightyfilms.com">josh@fortyeightyfilms.com</a></p>
+      </div>
+      <div class="contact-item">
+        <p class="contact-item-label">Based in</p>
+        <p class="contact-item-value">Colorado Springs, CO</p>
+      </div>
+      <div class="contact-item">
+        <p class="contact-item-label">Vimeo</p>
+        <p class="contact-item-value"><a href="https://vimeo.com/YOURUSERNAME" target="_blank">vimeo.com/YOURUSERNAME</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Josh Konecki / Forty Eighty Films</p>
+  <p>fortyeightyfilms.com</p>
+</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  });
+</script>
+
+</body>
+</html>
