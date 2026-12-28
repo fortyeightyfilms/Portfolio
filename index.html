@@ -15,11 +15,17 @@
         }
 
         header {
-            padding: 2rem 5%;
+            padding: 1.5rem 5%;
             display: flex;
             justify-content: space-between;
             align-items: center;
             border-bottom: 1px solid #222;
+        }
+
+        .logo img {
+            height: 48px;
+            width: auto;
+            display: block;
         }
 
         nav ul {
@@ -42,6 +48,20 @@
             display: flex;
             flex-direction: column;
             justify-content: center;
+        }
+
+        .about-flex {
+            display: flex;
+            gap: 2.5rem;
+            align-items: flex-start;
+            flex-wrap: wrap;
+        }
+
+        .headshot {
+            width: 260px;
+            max-width: 100%;
+            border-radius: 8px;
+            object-fit: cover;
         }
 
         h1 {
@@ -111,11 +131,39 @@
 
         .video-item a.youtube-link:hover { text-decoration: underline; }
 
+        .casting {
+            margin-top: 0.8rem;
+            font-size: 0.9rem;
+        }
+
+        .casting span {
+            display: inline-block;
+            background: #1a1a1a;
+            padding: 0.3rem 0.7rem;
+            border-radius: 20px;
+            margin: 0.3rem 0.4rem 0 0;
+        }
+
+        .casting-label {
+            color: #ff3366;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-size: 0.8rem;
+        }
+
         footer {
             padding: 3rem 5%;
             text-align: center;
             border-top: 1px solid #222;
             margin-top: 3rem;
+        }
+
+        .footer-logo {
+            display: block;
+            margin: 1.5rem auto 0;
+            height: 90px;
+            width: auto;
         }
 
         @media (max-width: 768px) {
@@ -126,7 +174,9 @@
 </head>
 <body>
     <header>
-        <div class="logo">Forty Eighty Films</div>
+        <div class="logo">
+            <img src="Media/4080logo.jpg" alt="Forty Eighty Films logo">
+        </div>
         <nav>
             <ul>
                 <li><a href="#work">Work</a></li>
@@ -138,7 +188,7 @@
     <section class="hero">
         <p style="opacity: 0.7; margin-bottom: 1rem;">Director · Sound Designer · Colorado Springs</p>
         <h1>Josh Konecki</h1>
-        <p>josh@fortyeightyfilms.com · <a href="https://www.imdb.com/name/nm17910025/" target="_blank" rel="noopener">IMDb ↗</a></p>
+        <p>josh@fortyeightyfilms.com · <a href="https://www.imdb.com/name/nm17910025/" target="_blank" rel="noopener">IMDb ↗</a> · <a href="https://www.instagram.com/fortyeightyfilms/" target="_blank" rel="noopener">@fortyeightyfilms on Instagram ↗</a></p>
         <div class="roles">
             <span>Director</span>
             <span>Cinematographer</span>
@@ -150,25 +200,40 @@
 
     <section id="about">
         <h2>About</h2>
-        <p style="max-width: 700px;">
-            Josh Konecki is a filmmaker based in Colorado Springs with a background in professional audio production.
-            He writes, shoots, and cuts his own work — with particular attention to sound as a storytelling tool.
-            Looking to collaborate on the next project.
-        </p>
+        <div class="about-flex">
+            <img class="headshot" src="Media/Headshot.jpg" alt="Josh Konecki headshot">
+            <p style="max-width: 700px;">
+                Josh Konecki is a filmmaker based in Colorado Springs with a background in professional audio production.
+                He writes, shoots, and cuts his own work — with particular attention to sound as a storytelling tool.
+                Looking to collaborate on the next project.
+            </p>
+        </div>
     </section>
 
     <section id="work">
         <h2>Video work</h2>
         <div class="video-grid">
             <div class="video-item">
-                <h3>Steve</h3>
-                <p style="opacity: 0.7; margin-top: 0.5rem;">Completed · 2026</p>
+                <h3>Beyond the Wall of Sleep</h3>
+                <p style="opacity: 0.7; margin-top: 0.5rem;">Adaptation of H.P. Lovecraft's short story · In Production · 2026</p>
+                <div class="casting">
+                    <span class="casting-label">Now casting:</span>
+                    <span>Intern (Lead)</span>
+                    <span>Dr. Barnard</span>
+                    <span>Police Officers</span>
+                    <span>Orderlies</span>
+                </div>
+            </div>
+
+            <div class="video-item">
+                <h3>Steve (2026)</h3>
+                <p style="opacity: 0.7; margin-top: 0.5rem;">Short Film · Drama · Completed · 2026</p>
                 <a class="imdb-link" href="https://www.imdb.com/title/tt53157150/" target="_blank" rel="noopener">IMDb ↗</a>
             </div>
 
             <div class="video-item">
-                <h3>A Short Stay in Hell</h3>
-                <p style="opacity: 0.7; margin-top: 0.5rem;">Horror Short · Completed · 2026</p>
+                <h3>A Short Stay in Hell (2025)</h3>
+                <p style="opacity: 0.7; margin-top: 0.5rem;">Short Film · Satire/Horror · Completed · 2026</p>
                 <a class="youtube-link" href="https://youtu.be/uHNhAORff9o" target="_blank" rel="noopener">▶ Watch Trailer on YouTube</a>
                 <a class="imdb-link" href="https://www.imdb.com/title/tt51486484/" target="_blank" rel="noopener">IMDb ↗</a>
             </div>
@@ -183,16 +248,17 @@
                 <p style="opacity: 0.7; margin-top: 0.5rem;">Horror soundscape · 2025</p>
             </div>
 
-            <div class="video-item">
-                <h3>Fox Cubs</h3>
-                <p style="opacity: 0.7; margin-top: 0.5rem;">Test footage · 2026</p>
-            </div>
         </div>
     </section>
 
     <footer id="contact">
         <h2 style="margin-bottom: 1rem;">Let's make something.</h2>
         <p>Email: <a href="mailto:josh@fortyeightyfilms.com" style="color: #ff3366;">josh@fortyeightyfilms.com</a></p>
+        <p><a href="https://www.instagram.com/fortyeightyfilms/" target="_blank" rel="noopener" style="color: #ff3366;">Instagram: @fortyeightyfilms ↗</a></p>
+        <img class="footer-logo" src="Media/4080logo.jpg" alt="Forty Eighty Films logo">
+        <p style="margin-top: 1rem; opacity: 0.7; max-width: 640px; margin-left: auto; margin-right: auto;">
+            FortyEightyFilms does not support the use of generative AI in film projects.
+        </p>
         <p style="margin-top: 1rem; opacity: 0.6;">© 2026 Josh Konecki / Forty Eighty Films</p>
     </footer>
 </body>
