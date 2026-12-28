@@ -1,6 +1,6 @@
 {
   "$schema": "https://unpkg.com/wrangler@latest/config-schema.json",
-  "name": "fortyeightyfilms-portfolio",
+  "name": "fortyeightyfilms-worker",
   "compatibility_date": "2026-12-28",
   "assets": {
     "directory": "./"
