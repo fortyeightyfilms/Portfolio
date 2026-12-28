@@ -1,10 +1,8 @@
 {
-  "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "fortyeightyfilms-worker",
-  "main": "src/index.js",
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "fortyeightyfilms-portfolio",
   "compatibility_date": "2026-12-28",
   "assets": {
-    "directory": ".",
-    "binding": "ASSETS"
+    "directory": "./public"
   }
 }
