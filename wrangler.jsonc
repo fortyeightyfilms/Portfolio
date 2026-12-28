@@ -1,0 +1,8 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "fortyeightyfilms-worker",
+  "compatibility_date": "2026-12-28",
+  "assets": {
+    "directory": "."
+  }
+}
